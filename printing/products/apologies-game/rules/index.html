@@ -54,6 +54,8 @@
     section { scroll-margin-top: 120px; }
     @media print { .no-print, header, .toc, .banner, .site-footer { display: none !important; } .rules-content { box-shadow: none; border: none; } }
 
+    .lang-switch { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .toc .lang-switch .btn { flex: 1; text-align: center; justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
   </style>
   <script src="js/components.js"></script>
 </head>
@@ -68,7 +70,12 @@
     <div class="layout">
       <!-- TOC -->
       <nav class="toc" aria-label="Table of contents">
-        <div class="rules-content"><h2>Contents</h2>
+        <div class="rules-content">
+          <div class="lang-switch" role="group" aria-label="Language / Langue">
+            <a href="products/apologies-game/rules/" class="btn btn-secondary" lang="en" hreflang="en" aria-current="page">English</a>
+            <a href="products/apologies-game/rules/fr/" class="btn btn-primary" lang="fr" hreflang="fr-CA">Français</a>
+          </div>
+          <h2>Contents</h2>
           <a href="#quickstart">Quick Start <span class="hint">get playing fast</span></a>
           <a href="#overview">Overview <span class="hint">what you’re doing</span></a>
           <a href="#setup">Setup <span class="hint">teams & pegs</span></a>

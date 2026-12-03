@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html>
+<html lang="fr-CA">
+
+<head>
+  <meta charset="utf-8" />
+  <base href="/printing/">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Règles du jeu Apologies | JSBG 3D Printing</title>
+  <link rel="icon" href="images/site/icon-noBG.png" type="image/png" />
+  <link rel="stylesheet" href="css/printing.css" />
+  <style>
+    /* Preserve some layout specific rules for the TOC and cards */
+    .layout {
+      display: grid;
+      gap: 2rem;
+      padding: 2rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (min-width: 940px) {
+      .layout {
+        grid-template-columns: 280px 1fr;
+        align-items: start;
+      }
+    }
+    .toc { position: sticky; top: 2rem; }
+    @media (max-width: 939px) { .toc { position: static; } }
+    .toc h2 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; margin-bottom: 1rem; }
+    .toc a:not(.btn) { display: block; font-weight: 700; text-decoration: none; padding: 0.5rem 0; color: var(--on-surface); border-bottom: 3px solid transparent; transition: all 0.2s; }
+    .toc a:not(.btn):hover { color: var(--primary); border-color: var(--primary); transform: translateX(5px); }
+    .toc .hint { font-size: 0.8rem; font-weight: 500; color: var(--on-surface-variant); display: block; }
+    
+    .rules-content { background: var(--surface); padding: 2rem; border: var(--border-bold); border-radius: var(--rounded-md); box-shadow: var(--hard-shadow); }
+    .section-title h2 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 2.5rem; margin-top: 3rem; margin-bottom: 1.5rem; border-bottom: var(--border-bold); padding-bottom: 0.5rem; color: var(--tertiary); text-shadow: 2px 2px 0px var(--true-black); -webkit-text-stroke: 1px var(--true-black); }
+    h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; margin-top: 2rem; margin-bottom: 1rem; text-transform: uppercase; }
+    p, li { font-weight: 500; font-size: 1.1rem; margin-bottom: 1rem; }
+    .callout { background: var(--secondary-container); border: var(--border-bold); padding: 1rem; font-weight: 700; margin: 1.5rem 0; color: var(--on-surface); }
+    .callout.warn { background: var(--primary-container); color: var(--on-surface); }
+    .divider { height: 3px; background: var(--true-black); margin: 3rem 0; }
+    
+    .rules-list { list-style: none; padding: 0; }
+    .rules-list li { display: flex; gap: 1rem; background: var(--tertiary-container); border: var(--border-bold); padding: 1rem; margin-bottom: 1rem; border-radius: var(--rounded-sm); align-items: center; box-shadow: var(--hard-shadow-sm); color: var(--on-surface); }
+    .num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; background: var(--surface); border: var(--border-bold); padding: 0.5rem 1rem; border-radius: 50%; height: max-content; color: var(--on-surface); }
+    
+    .specials { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .spec { border: var(--border-bold); padding: 1.5rem; background: var(--surface); border-radius: var(--rounded-sm); }
+    .spec h4 { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; margin-bottom: 0.5rem; text-transform: uppercase; }
+    .pill { display: inline-block; background: var(--primary); color: var(--on-primary); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 700; border: var(--border-bold); }
+    
+    figure { border: var(--border-bold); padding: 1rem; background: var(--surface); box-shadow: var(--hard-shadow); border-radius: var(--rounded-md); margin: 2rem 0; }
+    figcaption { font-weight: 700; text-align: center; margin-top: 1rem; }
+    img.zoomable { border: var(--border-bold); border-radius: var(--rounded-sm); cursor: zoom-in; }
+    
+    section { scroll-margin-top: 120px; }
+    @media print { .no-print, header, .toc, .banner, .site-footer { display: none !important; } .rules-content { box-shadow: none; border: none; } }
+
+    .lang-switch { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .toc .lang-switch .btn { flex: 1; text-align: center; justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
+    /* French words run longer: keep them inside a phone screen */
+    @media (max-width: 939px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .section-title h2 { font-size: 1.8rem; overflow-wrap: anywhere; }
+      h3 { font-size: 1.4rem; overflow-wrap: anywhere; }
+      .btn, .pill { white-space: normal; }
+    }
+  </style>
+  <script src="js/components.js"></script>
+</head>
+
+<body>
+  
+  <jsbg-banner></jsbg-banner>
+  <jsbg-header></jsbg-header>
+
+
+  <main class="wrap">
+    <div class="layout">
+      <!-- TOC -->
+      <nav class="toc" aria-label="Table des matières">
+        <div class="rules-content">
+          <div class="lang-switch" role="group" aria-label="Language / Langue">
+            <a href="products/apologies-game/rules/" class="btn btn-primary" lang="en" hreflang="en">English</a>
+            <a href="products/apologies-game/rules/fr/" class="btn btn-secondary" lang="fr" hreflang="fr-CA" aria-current="page">Français</a>
+          </div>
+          <h2>Sommaire</h2>
+          <a href="#quickstart">Démarrage rapide <span class="hint">commencer vite</span></a>
+          <a href="#overview">Aperçu <span class="hint">le but du jeu</span></a>
+          <a href="#setup">Mise en place <span class="hint">équipes et pions</span></a>
+          <a href="#gameplay">Déroulement <span class="hint">les rondes</span></a>
+          <a href="#rules">Règles <span class="hint">par priorité</span></a>
+          <a href="#special-cards">Cartes spéciales <span class="hint">pouvoirs</span></a>
+          <a href="#variants">Variantes <span class="hint">2 / 3 / 6 / Versus</span></a>
+          <a href="#suggestions">Suggestions <span class="hint">commentaires</span></a>
+          <a href="#buyme">Achetez-moi! <span class="hint">choix de plateaux</span></a>
+          <a href="#changelog">Historique <span class="hint">versions</span></a>
+          <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="products/apologies-game/rules/print.html?lang=fr" class="print-link btn btn-primary" style="width: 100%;">🖨️ Imprimer les règles</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Article -->
+      <article class="rules rules-content">
+        <section id="quickstart">
+          <div class="section-title">
+            <h2>Démarrage rapide</h2>
+          </div>
+          <p class="muted">Nouveau au jeu? Suivez ces étapes pour commencer en quelques minutes. Les règles complètes se trouvent plus bas pour les questions qui surgissent en cours de partie.</p>
+
+          <div class="callout">
+            <strong>Joueurs et équipes :</strong> 4 joueurs s’assoient en carré. Les joueurs en diagonale sont coéquipiers : 1 et 3 contre 2 et 4.
+          </div>
+
+          <h3>Mise en place</h3>
+          <ul>
+            <li>Chaque joueur place ses 4 pions dans la zone de départ de sa couleur (numérotée de 0 à 3; la position 0 est la sortie).</li>
+          </ul>
+
+          <h3>Distribution</h3>
+          <ul>
+            <li>Choisissez un premier donneur. En <strong>3 donnes</strong>, le donneur doit distribuer exactement <strong>deux mains de 4 cartes</strong> et <strong>une main de 5 cartes</strong>, dans l’ordre de son choix.</li>
+            <li>Après chaque donne, échangez secrètement <strong>une carte, face cachée</strong>, avec votre coéquipier.</li>
+            <li>Après 3 donnes, le joueur suivant dans le sens horaire devient le donneur et brasse les cartes.</li>
+          </ul>
+
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Le joueur à gauche du donneur commence; le jeu se poursuit dans le <strong>sens horaire</strong>.</li>
+            <li>À votre tour, jouez <strong>une carte</strong> : avancez un pion de sa valeur ou utilisez son pouvoir spécial.</li>
+            <li>Il faut un <strong>As ou un Roi (K)</strong> pour sortir un pion de votre zone de départ.</li>
+            <li>Vous devez jouer si vous le pouvez. Sinon, défaussez toute votre main, face visible.</li>
+            <li>Si vous tombez sur le pion d’un autre joueur, il retourne à son départ.</li>
+          </ul>
+
+          <h3>Victoire</h3>
+          <ul>
+            <li>Amenez tous les pions de votre équipe dans votre zone d’arrivée. Les deux coéquipiers doivent avoir terminé pour gagner.</li>
+          </ul>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="overview">
+          <div class="section-title">
+            <h2>Aperçu</h2>
+          </div>
+          <p class="muted">Apologies se joue idéalement à <strong>4 joueurs</strong> et ces règles sont écrites pour le jeu en équipe. Des variantes à 2 ou 3 joueurs sont proposées plus bas, mais si vous n’aimez pas le jeu à moins de joueurs, changez-le. <strong>Les règles maison existent pour une bonne raison.</strong></p>
+
+          <p>Vous jouez des cartes pour déplacer vos pions de différentes façons, dans le but d’amener <strong>tous les vôtres</strong> et <strong>ceux de votre coéquipier</strong> dans les cases d’arrivée.</p>
+
+          <div class="callout">
+            <strong>But :</strong> Terminez avec tous vos pions, puis aidez votre coéquipier à terminer. Quand tous les pions des deux coéquipiers sont arrivés, vous gagnez.
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="setup">
+          <div class="section-title">
+            <h2>Mise en place</h2>
+          </div>
+          <ul>
+            <li>Formez <strong>deux équipes</strong>. Assoyez-vous en carré : les coéquipiers sont assis en <strong>diagonale</strong> l’un de l’autre (joueurs 1 et 3 contre 2 et 4).</li>
+            <li>Chaque joueur place ses pions dans sa <strong>zone de départ</strong>. Chaque zone de départ est numérotée de <strong>0 à 3</strong>, où 0 est le point de sortie; ces numéros se poursuivent sur le parcours principal voisin.</li>
+            <li>Le premier donneur est la <strong>dernière personne à avoir dit « désolé »</strong> (ou choisissez comme bon vous semble).</li>
+          </ul>
+
+          <figure>
+            <img class="zoomable" data-zoom-title="Disposition complète du plateau" src="products/apologies-game/rules/FullBoardSetup.jpg" alt="Plateau complet montrant tous les joueurs et les zones de départ" loading="lazy" style="width:100%;height:auto;border-radius:12px;border: var(--border-bold);" />
+            <figcaption>Disposition complète du plateau : les équipes, les zones des joueurs et la vue d’ensemble.</figcaption>
+          </figure>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="gameplay">
+          <div class="section-title">
+            <h2>Déroulement</h2>
+          </div>
+          <h3>La donne (3 mains par donneur)</h3>
+          <p>Chaque ronde commence par la donne. Sur trois mains, le donneur doit distribuer exactement <strong>deux mains de 4 cartes</strong> et <strong>une main de 5 cartes</strong>; il choisit l’ordre.</p>
+
+          <h3>Échange de cartes (coéquipiers)</h3>
+          <p>Après la donne, les coéquipiers échangent <strong>une carte, face cachée</strong>.</p>
+
+          <h3>Ordre des tours</h3>
+          <p>Le joueur à gauche du donneur commence. Le jeu se poursuit dans le <strong>sens horaire</strong>; à votre tour, jouez <strong>exactement une carte</strong> si possible.</p>
+
+          <h3>Valeur ou pouvoir spécial</h3>
+          <p>Les cartes peuvent être jouées pour leur valeur ou pour leur pouvoir spécial. Vous n’êtes <strong>jamais obligé</strong> d’utiliser le pouvoir spécial.</p>
+
+          <h3>Aucun coup possible</h3>
+          <p>Si vous n’avez aucun coup légal, défaussez votre main <strong>face visible</strong>. Quand vous défaussez une main complète, vous pouvez avancer <strong>un pion d’une case</strong>.</p>
+
+          <h3>Main suivante / donneur suivant</h3>
+          <p>Quand toutes les cartes ont été jouées ou défaussées, le donneur suivant les ramasse. Après trois mains, le donneur suivant brasse les cartes et devient le donneur.</p>
+
+          <h3>Joueurs qui ont terminé</h3>
+          <p>Quand un joueur a terminé avec tous ses pions, il défausse les cartes qui lui restent et joue les pions de son coéquipier aux rondes suivantes.</p>
+
+          <div class="callout warn">
+            <strong>Petit rappel :</strong> Vous jouez une carte par tour (si vous le pouvez). Sinon, défaussez toute votre main.
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="rules">
+          <div class="section-title">
+            <h2>Règles (par ordre de priorité)</h2>
+          </div>
+          <p class="muted">Les règles sont classées par ordre de priorité. En cas de conflit, suivez la règle la plus haute dans la liste, ou faites des règles maison. Ce n’est qu’un jeu.</p>
+
+          <ol class="rules-list">
+            <li><span class="num">1</span><div>Une fois dans votre arrivée, votre pion <strong>ne peut plus en sortir</strong>.</div></li>
+            <li><span class="num">2</span><div>Vous ne pouvez pas entrer dans les <strong>zones de couleur d’un autre joueur</strong> (son départ ou son arrivée). Cela vaut pour tous les déplacements, y compris les échanges avec le Valet.</div></li>
+            <li><span class="num">3</span><div>Vous ne pouvez pas <strong>dépasser</strong> un pion dans votre arrivée.</div></li>
+            <li><span class="num">4</span><div>Simplement <strong>dépasser</strong> le pion d’un autre joueur ne fait rien, sauf si vous utilisez un <strong>Roi (K)</strong>.</div></li>
+            <li><span class="num">5</span><div>Si vous avez un coup légal, vous <strong>devez</strong> le jouer (même si vous préféreriez ne pas le faire). Si vous n’en avez aucun, défaussez votre main <strong>face visible</strong>, en éventail, pour que tous les joueurs voient quelles cartes sont sorties.</div></li>
+            <li><span class="num">6</span><div>Si vous défaussez une main complète, vous pouvez avancer <strong>1 pion</strong> d’<strong>1 case</strong> (de Départ 3 à Départ 2, par exemple).</div></li>
+            <li><span class="num">7</span><div>Une fois tous vos pions dans votre arrivée, défaussez les cartes qui restent dans votre main.</div></li>
+            <li><span class="num">8</span><div>Si vous tombez sur le pion d’un autre joueur, ce pion retourne à <strong>son départ</strong>.</div></li>
+            <li><span class="num">9</span><div>Vos pions <strong>ne peuvent pas interagir entre eux</strong> : vous ne pouvez ni tomber sur vos propres pions ni les échanger. Tout coup qui obligerait vos pions à interagir n’est pas légal.</div></li>
+            <li><span class="num">10</span><div>Vous <strong>pouvez</strong> tomber sur les pions de votre coéquipier. Dans ce cas, ils retournent à leur départ.</div></li>
+            <li><span class="num">11</span><div>Les positions de départ se remplissent par l’arrière et se vident par l’avant : un pion renvoyé doit toujours revenir à la <strong>position libre la plus haute</strong>, et vous devez toujours sortir de la <strong>plus basse</strong>.</div></li>
+            <li><span class="num">12</span><div>Une fois tous vos pions dans votre arrivée, vous commencez à jouer les pions de votre <strong>coéquipier</strong> à vos tours.</div></li>
+            <li><span class="num">13</span><div>Quand tous les pions des deux coéquipiers sont dans leurs zones d’arrivée, <strong>vous gagnez</strong>.</div></li>
+          </ol>
+
+          <figure>
+            <img class="zoomable" data-zoom-title="Rangée de départ numérotée" src="products/apologies-game/rules/PlayerOneStarted.jpg" alt="Gros plan d’une rangée de départ avec les positions numérotées et un pion" loading="lazy" style="width:100%;height:auto;border-radius:12px;border: var(--border-bold);" />
+            <figcaption>Exemple de rangée de départ numérotée pour la règle « défausser → avancer d’une case ».</figcaption>
+          </figure>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="special-cards">
+          <div class="section-title">
+            <h2>Cartes spéciales</h2>
+          </div>
+          <p class="muted">Toutes les cartes peuvent être jouées pour leur valeur au lieu de leur pouvoir spécial ci-dessous (As = 1, Valet = 11, Roi = 13). Les symboles sur le plateau servent d’aide-mémoire, pour éviter de poser des questions en cours de partie et de dévoiler votre main.</p>
+
+          <figure>
+            <div style="overflow:auto;">
+              <img class="zoomable" data-zoom-title="Légende des symboles du plateau" src="products/apologies-game/rules/BoardSymbols.jpg" alt="Légende des symboles du plateau rappelant les cartes spéciales" loading="lazy" class="rotate-ccw" style="max-width:100%;height:auto;border-radius:12px;border: var(--border-bold);" />
+            </div>
+            <figcaption>Symboles du plateau qui rappellent les cartes spéciales.</figcaption>
+          </figure>
+
+          <div class="specials">
+            <div class="spec">
+              <h4>As (A) <span class="pill">Sortie du départ</span></h4>
+              <p>L’As peut vous faire sortir de votre zone de départ, ou vous faire avancer d’une case sur le plateau.</p>
+              <p class="muted">La sortie du départ fonctionne à partir de n’importe quelle position de la rangée de départ (de Départ 3 à 0, par exemple).</p>
+            </div>
+            <div class="spec">
+              <h4>4 <span class="pill">Reculer</span></h4>
+              <p>Le 4 permet de reculer. C’est la <strong>seule</strong> façon d’aller vers l’arrière.</p>
+            </div>
+            <div class="spec">
+              <h4>7 <span class="pill">Déplacement partagé</span></h4>
+              <p>Partagez le déplacement entre autant de vos pions que vous voulez (avancez-en un de 2 cases et un autre de 5). Vous devez tout de même avancer d’un total de <strong>7</strong> cases.</p>
+            </div>
+            <div class="spec">
+              <h4>Valet (J) <span class="pill">Échange</span></h4>
+              <p>Le Valet peut échanger la place de votre pion avec celle du pion de n’importe quel autre joueur.</p>
+            </div>
+            <div class="spec">
+              <h4>Roi (K) <span class="pill">Sortie du départ</span> <span class="pill">Dépasser et renvoyer au départ</span></h4>
+              <p>Le Roi peut vous faire sortir de votre zone de départ, ou vous faire avancer de 13 cases sur le plateau.</p>
+              <p>Lors d’un déplacement sur le plateau, le Roi renvoie au départ tout pion adverse que vous dépassez.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="variants">
+          <div class="section-title">
+            <h2>Variantes</h2>
+          </div>
+          <h3>2 joueurs</h3>
+          <ul>
+            <li>Retirez un plateau.</li>
+            <li>La donne devient <strong>deux mains de 7</strong> et <strong>deux mains de 6</strong>.</li>
+          </ul>
+
+          <h3>3 joueurs</h3>
+          <ul>
+            <li>Laissez une section de jeu de côté. Vous pouvez utiliser les pions du joueur 4 pour la délimiter.</li>
+            <li>Placez un pion sur le <strong>12</strong> au début du plateau et sur le <strong>11</strong> à la mi-parcours.</li>
+            <li>Plus d’équipes : <strong>1 contre 1 contre 1</strong>.</li>
+            <li>La donne devient <strong>deux mains de 6</strong> et <strong>une main de 5</strong>, avec <strong>une carte en trop</strong> à la fin.</li>
+          </ul>
+
+          <figure>
+            <img class="zoomable" data-zoom-title="Variante à 3 joueurs" src="products/apologies-game/rules/3PlayerVariant.jpg" alt="Variante à 3 joueurs montrant la section bloquée et les repères" loading="lazy" style="width:100%;height:auto;border-radius:12px;border: var(--border-bold);" />
+            <figcaption>Disposition à 3 joueurs : la section bloquée et les pions placés sur le 12 et le 11.</figcaption>
+          </figure>
+
+          <h3>6 joueurs</h3>
+          <ul>
+            <li>Si vous avez un deuxième jeu, placez-le au milieu. Les déplacements deviennent un peu particuliers :</li>
+            <li>Le <strong>11</strong> à la mi-parcours du plateau du milieu mène au <strong>12</strong> du plateau suivant.</li>
+            <li>Le <strong>11</strong> du plateau du bout mène au <strong>12</strong> à la mi-parcours du plateau du milieu.</li>
+            <li>Formez <strong>3 équipes de 2</strong>.</li>
+            <li>Utilisez <strong>2 paquets de cartes</strong>. Distribuez <strong>deux mains de 6</strong> et <strong>une main de 5</strong>, avec <strong>deux cartes en trop</strong> à la fin.</li>
+            <li>Ça fonctionne plutôt bien une fois que tout le monde a compris le parcours inhabituel au milieu.</li>
+          </ul>
+
+          <figure>
+            <img class="zoomable" data-zoom-title="Variante à 6 joueurs" src="products/apologies-game/rules/6PlayerVariant.jpg" alt="Variante à 6 joueurs avec des flèches montrant le parcours d’un plateau à l’autre" loading="lazy" style="width:100%;height:auto;border-radius:12px;border: var(--border-bold);" />
+            <figcaption>Disposition à 6 joueurs : les flèches montrent le passage d’un plateau à l’autre.</figcaption>
+          </figure>
+
+          <h3>Apologies Versus</h3>
+          <ul>
+            <li>Une variante chacun pour soi, excellente avec n’importe quel nombre de joueurs.</li>
+            <li>Les règles sont les mêmes que dans le jeu de base, mais sans équipes ni échange de cartes.</li>
+            <li>Très simple, mais ça donne une variante vraiment amusante.</li>
+          </ul>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="suggestions" class="no-print">
+          <div class="section-title">
+            <h2>Suggestions</h2>
+          </div>
+          <p>Une suggestion ou un problème? Envoyez un courriel à <a href="mailto:printing@jsbg.ca?subject=Apologies%20Suggestions">printing@jsbg.ca</a> et je vous répondrai.</p>
+          <div class="callout">
+            <strong>Astuce :</strong> Si votre courriel porte sur une règle, joignez une photo du plateau. Ça accélère beaucoup les choses.
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="shoutouts">
+          <div class="section-title">
+            <h2>Remerciements</h2>
+          </div>
+          <p class="muted">Un merci spécial à Taylor pour m’avoir fait découvrir le jeu original (Dashka), à Rylie pour le nouveau nom qui accompagne les règles révisées et à Jonothan pour le plateau en bois et résine, dont la disposition s’est révélée excellente.</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="buyme" class="no-print">
+          <div class="section-title">
+            <h2>Achetez un exemplaire!</h2>
+          </div>
+          <p>Si vous souhaitez acheter un autre exemplaire du jeu, ou le vôtre, consultez la <a href="products/apologies-game/">page du jeu Apologies</a> (en anglais) pour voir les plateaux offerts et les détails de commande.</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="changelog" class="no-print">
+          <div class="section-title">
+            <h2>Historique des versions</h2>
+          </div>
+          <ul>
+            <li><strong>V1.2</strong> - Ajout de la variante Versus. Reformulation de certaines règles (les règles n’ont pas changé, elles sont seulement mieux formulées, on l’espère). Ajout d’une section de démarrage rapide.</li>
+            <li><strong>V1.1</strong> - Mise à jour des adresses courriel et ajout d’un lien vers la page des plateaux.</li>
+            <li><strong>V1</strong> – Règles et variantes finalisées.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <jsbg-footer></jsbg-footer>
+
+  <script src="js/zoom.js"></script>
+  <script>
+    // Smooth scroll for TOC anchors, offset for sticky header
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const el = document.querySelector(a.getAttribute('href'));
+        if (el) {
+          e.preventDefault();
+          const header = document.querySelector('.site-header');
+          const banner = document.querySelector('.banner');
+          const offset = (header ? header.offsetHeight : 0) + (banner ? banner.offsetHeight : 0) + 16;
+          const top = el.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Tap-to-zoom for diagram images
+    document.querySelectorAll('img.zoomable').forEach(img => {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', img.getAttribute('alt') || 'Zoom image');
+      const zoom = () => openZoomImage(img.src, img.alt, img.dataset.zoomTitle || img.alt || 'Image');
+      img.addEventListener('click', zoom);
+      img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); } });
+    });
+  </script>
+</body>
+</html>

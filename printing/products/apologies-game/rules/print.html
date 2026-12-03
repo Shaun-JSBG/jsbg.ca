@@ -137,12 +137,22 @@
   </style>
 </head>
 <body>
-  <button class="print-button" onclick="window.print()">🖨️ Click Here to Print This Page</button>
-  <h1 style="text-align: center; margin-bottom: 2rem;">Apologies Game Rules</h1>
+  <button class="print-button" id="print-button" onclick="window.print()">🖨️ Click Here to Print This Page</button>
+  <h1 id="title" style="text-align: center; margin-bottom: 2rem;">Apologies Game Rules</h1>
   <div id="content">Loading rules...</div>
 
   <script>
-    fetch('/printing/products/apologies-game/rules/index.html')
+    let source = '/printing/products/apologies-game/rules/index.html';
+    if (new URLSearchParams(location.search).get('lang') === 'fr') {
+      source = '/printing/products/apologies-game/rules/fr/index.html';
+      document.documentElement.lang = 'fr-CA';
+      document.title = 'Règles du jeu Apologies (à imprimer)';
+      document.getElementById('print-button').textContent = '🖨️ Cliquez ici pour imprimer la page';
+      document.getElementById('title').textContent = 'Règles du jeu Apologies';
+      document.getElementById('content').textContent = 'Chargement des règles...';
+    }
+
+    fetch(source)
       .then(response => {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.text();
