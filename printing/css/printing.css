@@ -677,6 +677,29 @@ jsbg-banner, jsbg-header, jsbg-footer, jsbg-quality-notice, jsbg-how-to-order { 
 }
 #zoomCloseBtn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 var(--true-black); }
 
+/* Product cards open the photo viewer */
+.card-clickable { cursor: pointer; }
+.card-clickable .card-img:focus-visible { outline-offset: -6px; }
+
+.zoom-footer { display: flex; justify-content: center; padding: 1rem 1.25rem 1.25rem; border-top: var(--border-bold); }
+.zoom-footer .btn { width: 100%; max-width: 420px; text-align: center; }
+
+/* Card view keeps one size, so the controls stay put between photos */
+.zoom-card-view .zoom-sheet { height: 92vh; height: 92dvh; max-height: none; }
+.zoom-card-view .zoom-body { overflow: hidden; min-height: 0; align-items: stretch; }
+.zoom-card-view .zoom-content-wrap { min-height: 0; }
+.zoom-card-view .zoom-body .inner { position: relative; flex: 1; }
+.zoom-card-view .zoom-body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+@media (max-width: 600px) {
+  .zoom-overlay { padding: 0.5rem; }
+  .zoom-content-wrap { position: relative; padding: 0; }
+  .zoom-nav { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; }
+  #zoomPrevBtn { left: 0.5rem; }
+  #zoomNextBtn { right: 0.75rem; }
+  .zoom-body { padding: 0.5rem; }
+}
+
 /* Keyboard focus ring */
 :focus-visible {
   outline: 3px solid var(--primary);

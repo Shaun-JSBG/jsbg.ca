@@ -18,6 +18,9 @@
           </div>
           <button type="button" id="zoomNextBtn" class="zoom-nav" aria-label="Next photo">${SVG_NEXT}</button>
         </div>
+        <div class="zoom-footer" id="zoomFooter" hidden>
+          <a class="btn btn-primary" id="zoomDetailsLink" href="#">View Details</a>
+        </div>
       </div>
     </div>
   `);
@@ -30,17 +33,21 @@
   const prevBtn   = document.getElementById('zoomPrevBtn');
   const nextBtn   = document.getElementById('zoomNextBtn');
 
+  const footer    = document.getElementById('zoomFooter');
+  const detailsLink = document.getElementById('zoomDetailsLink');
+
   let _navigate = null;
   let _openerEl = null;
 
   function openOverlay(src, alt, title) {
-    _openerEl = document.activeElement;
+    const wasOpen = overlay.getAttribute('aria-hidden') === 'false';
+    if (!wasOpen) _openerEl = document.activeElement;
     zoomImg.src = src;
     zoomImg.alt = alt || '';
     zoomTitle.textContent = title || 'Image';
     overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    closeBtn.focus();
+    if (!wasOpen) closeBtn.focus();
   }
 
   function closeZoom() {
@@ -62,7 +69,7 @@
     if (e.key === 'ArrowLeft'  && _navigate) { _navigate(-1); return; }
     if (e.key === 'ArrowRight' && _navigate) { _navigate(1);  return; }
     if (e.key === 'Tab') {
-      const focusable = Array.from(overlay.querySelectorAll('button:not([hidden])'));
+      const focusable = Array.from(overlay.querySelectorAll('button:not([hidden]), .zoom-footer:not([hidden]) a'));
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last  = focusable[focusable.length - 1];
@@ -76,33 +83,68 @@
     }
   });
 
+  let _photos = [];
+  let _index = 0;
+  let _title = null; // fixed title for the whole set; otherwise each photo's own
+
+  function showPhoto(index) {
+    _index = ((index % _photos.length) + _photos.length) % _photos.length;
+    const d = _photos[_index];
+    const many = _photos.length > 1;
+    prevBtn.hidden = !many;
+    nextBtn.hidden = !many;
+    zoomCounter.textContent = many ? (_index + 1) + ' / ' + _photos.length : '';
+    openOverlay(d.src, d.alt, _title || d.title);
+  }
+
+  function openSet(photos, index, title, detailsHref) {
+    _photos = photos;
+    _title = title;
+    _navigate = function (dir) { showPhoto(_index + dir); };
+    footer.hidden = !detailsHref;
+    if (detailsHref) detailsLink.setAttribute('href', detailsHref);
+    overlay.classList.toggle('zoom-card-view', !!detailsHref);
+    showPhoto(index);
+  }
+
+  prevBtn.addEventListener('click', function () { if (_navigate) _navigate(-1); });
+  nextBtn.addEventListener('click', function () { if (_navigate) _navigate(1); });
+
+  // Swipe left/right on touch screens.
+  let _touch = null;
+  const body = overlay.querySelector('.zoom-body');
+  body.addEventListener('touchstart', function (e) {
+    _touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  body.addEventListener('touchend', function (e) {
+    if (!_touch || !_navigate || _photos.length < 2) return;
+    const dx = e.changedTouches[0].clientX - _touch.x;
+    const dy = e.changedTouches[0].clientY - _touch.y;
+    _touch = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) _navigate(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   // Gallery pages: pass thumbData array, receive openZoom function back.
   window.initZoom = function (thumbData) {
-    let currentIndex = 0;
+    return function (index) { openSet(thumbData, index, null, null); };
+  };
 
-    function openZoom(index) {
-      currentIndex = ((index % thumbData.length) + thumbData.length) % thumbData.length;
-      const d = thumbData[currentIndex];
-      prevBtn.hidden = false;
-      nextBtn.hidden = false;
-      zoomCounter.textContent = (currentIndex + 1) + ' / ' + thumbData.length;
-      openOverlay(d.src, d.alt, d.title);
-    }
-
-    _navigate = function (dir) { openZoom(currentIndex + dir); };
-
-    prevBtn.addEventListener('click', function () { openZoom(currentIndex - 1); });
-    nextBtn.addEventListener('click', function () { openZoom(currentIndex + 1); });
-
-    return openZoom;
+  // Product cards: one product's photos, with a View Details button underneath.
+  window.openCardViewer = function (photos, index, title, detailsHref) {
+    openSet(photos, index, title, detailsHref);
   };
 
   // Single-image zoom (custom page, leftover stock, etc.) — no prev/next.
   window.openZoomImage = function (src, alt, title) {
+    openSet([{ src: src, alt: alt, title: title }], 0, null, null);
     _navigate = null;
-    prevBtn.hidden = true;
-    nextBtn.hidden = true;
-    zoomCounter.textContent = '';
-    openOverlay(src, alt, title);
   };
+
+  // True while the viewer is showing the card set that links to detailsHref.
+  window.isCardViewerOpen = function (detailsHref) {
+    return overlay.getAttribute('aria-hidden') === 'false' && !footer.hidden &&
+      detailsLink.getAttribute('href') === detailsHref;
+  };
+
+  window.currentZoomSrc = function () { return zoomImg.getAttribute('src'); };
 })();
